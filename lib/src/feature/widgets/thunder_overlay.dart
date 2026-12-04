@@ -300,7 +300,7 @@ class _ThunderState extends ThunderOverlayController {
               width: handleWidth,
               height: 64,
               child: Material(
-                color: widget.color,
+                color: widget.color ?? ThunderColors.of(context).surface,
                 borderRadius: const BorderRadius.horizontal(
                   right: Radius.circular(16),
                 ),

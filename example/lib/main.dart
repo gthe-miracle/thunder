@@ -32,8 +32,7 @@ class _MyAppState extends State<MyApp> {
     ),
     themeMode: ThemeMode.system,
     home: MyHomePage(),
-    builder: (_, child) =>
-        Thunder(color: Colors.blueGrey, child: child ?? SizedBox.shrink()),
+    builder: (_, child) => Thunder(child: child ?? SizedBox.shrink()),
   );
 }
 
