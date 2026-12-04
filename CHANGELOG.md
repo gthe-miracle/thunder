@@ -1,3 +1,7 @@
+## 2.0.3
+
+- Fixed mismatched toolbar colours in light-mode apps: the search and delete buttons and the handle's chevron picked up the host app's light theme, while the filter button used the panel's dark one. All toolbar buttons and the chevron now use the panel's dark theme whatever the app's theme
+
 ## 2.0.2
 
 - Smaller README screenshots so they fit four per row on pub.dev

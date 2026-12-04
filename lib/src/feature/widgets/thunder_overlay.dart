@@ -191,7 +191,11 @@ class _ThunderState extends ThunderOverlayController {
   /// - The logs screen navigation container
   /// - Control buttons for searching, filtering, and clearing logs
   /// - The handle for toggling the overlay
-  Widget _materialContext() => Row(
+  ///
+  /// [context] must come from below the panel [Theme] (see the [Builder]
+  /// in [build]); it shadows [State.context], which sits above that
+  /// [Theme] and would resolve the host app's colors instead.
+  Widget _materialContext(BuildContext context) => Row(
     children: <Widget>[
       // Main overlay content area
       Expanded(
@@ -245,6 +249,7 @@ class _ThunderState extends ThunderOverlayController {
                       ),
                     ),
                     const SizedBox(height: 4),
+
                     // Filter button - changes sort order of HTTP logs;
                     // hidden while the Socket tab is active
                     ValueListenableBuilder<ThunderSection>(
@@ -270,6 +275,7 @@ class _ThunderState extends ThunderOverlayController {
                               ],
                             ),
                     ),
+
                     // Delete button - clears all logs
                     DecoratedBox(
                       decoration: BoxDecoration(
@@ -394,7 +400,7 @@ class _ThunderState extends ThunderOverlayController {
                           data: _panelTheme(widget.fontFamily),
                           child: SizedBox(
                             width: width,
-                            child: _materialContext(),
+                            child: Builder(builder: _materialContext),
                           ),
                         ),
                       ),
