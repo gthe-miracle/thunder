@@ -1,3 +1,12 @@
+## 2.0.4
+
+- Fixed copied cURL commands being rejected by the server: the JSON body was pretty-printed but the request's original `Content-Length` was copied with it, so the server read a cut-off body (typically a `400 Invalid JSON` response). `Content-Length` and `Host` are no longer copied, and curl computes them
+- cURL export copies non-JSON bodies exactly as sent; form-urlencoded and plain-text bodies were previously replaced by an `Error: FormatException` message. Bodies are passed with `--data-raw`, so a leading `@` is no longer read as a file name
+- Fixed cURL export crashing for multipart requests. Fields become `--form-string` arguments and each file a `-F 'field=@filename'` placeholder to point at a local file; curl writes its own multipart boundary
+- Single quotes in headers and bodies are escaped, so they no longer break the copied cURL command
+- Without `Thunder(color:)`, the side handle uses the panel's surface colour and matches the toolbar buttons
+- The example app's "Run test requests" button sends sample requests through a reference HTTP client, `example/lib/api_client.dart`: every method, error statuses, a slow response, large and non-JSON bodies, a multipart upload and a network failure
+
 ## 2.0.3
 
 - Fixed mismatched toolbar colours in light-mode apps: the search and delete buttons and the handle's chevron picked up the host app's light theme, while the filter button used the panel's dark one. All toolbar buttons and the chevron now use the panel's dark theme whatever the app's theme
